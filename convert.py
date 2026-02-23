@@ -19,8 +19,17 @@ except ImportError:
     # Fallback if Rich is still being stubborn
     class SimpleConsole:
         print = print
-        def print_panel(self, text): print(f"--- {text} ---")
     console = SimpleConsole()
+
+    # Define dummies to prevent NameError
+    class Panel:
+        @staticmethod
+        def fit(text, **kwargs): return f"--- {text} ---"
+
+    class Status:
+        def __init__(self, *args, **kwargs): pass
+        def __enter__(self): pass
+        def __exit__(self, *args): pass
 
 # 1. Define the base directory
 BASE_DIR = Path(__file__).parent
