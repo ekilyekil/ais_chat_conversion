@@ -1,10 +1,16 @@
-# .aiexclude - Gemini-specific instructions
+# .aiexclude - Primary filter for Gemini
+# (Gemini will ignore everything listed here)
 
-# UN-IGNORE: Force Gemini to see these folders even if .gitignore hides them from GitHub
-!input/
-!outputs/
-
-# IGNORE: Keep Gemini out of heavy/temporary folders to save 'brain power'
+# 1. Heavy Environment (Prevents "swamping" the context)
 .venv/
 __pycache__/
+*.pyc
+
+# 2. Infrastructure & Metadata
 .git/
+.vscode/
+node_modules/
+
+# 3. System Clutter
+.DS_Store
+Thumbs.db
