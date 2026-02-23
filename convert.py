@@ -9,6 +9,7 @@ import subprocess
 import sys
 import os
 import shutil
+import json
 from pathlib import Path
 
 # Try to import Rich for the UI; if it's not found, we use basic prints
@@ -86,7 +87,7 @@ def run_conversion():
 
                 try:
                     # Execute the CLI command on the staging directory
-                    subprocess.run(
+                    result = subprocess.run(
                         ["aistudio-takeout", str(TEMP_DIR), str(OUTPUT_DIR)],
                         capture_output=True,
                         text=True,
@@ -97,7 +98,67 @@ def run_conversion():
                     
                     # Check if file count increased
                     if len(set(OUTPUT_DIR.glob("*"))) <= len(pre_files):
-                        issues.append(f"{json_file.name} (No new file - likely duplicate title)")
+                        # The tool skipped this file (likely a System Prompt template).
+                        # Attempt manual extraction.
+                        recovered = False
+                        data = {}
+                        try:
+                            with open(json_file, 'r', encoding='utf-8') as f:
+                                data = json.load(f)
+                            
+                            # Helper to extract text from various structures (recursive)
+                            def get_text(obj):
+                                if obj is None: return None
+                                if isinstance(obj, str): return obj
+                                if isinstance(obj, list):
+                                    return "\n".join([t for t in (get_text(i) for i in obj) if t])
+                                if isinstance(obj, dict):
+                                    if 'text' in obj: return obj['text']
+                                    if 'parts' in obj: return get_text(obj['parts'])
+                                return None
+
+                            # Look for content in priority order based on your file keys
+                            content = None
+                            if isinstance(data, dict):
+                                # 1. System Instructions (common in your logs)
+                                if 'systemInstruction' in data:
+                                    content = get_text(data['systemInstruction'])
+                                
+                                # 2. Chunked Prompt (User prompt template - common in your logs)
+                                if not content and 'chunkedPrompt' in data:
+                                    content = get_text(data['chunkedPrompt'])
+
+                                # 3. Imagen Prompt (Found in file 0082)
+                                if not content and 'imagenPrompt' in data:
+                                    content = get_text(data['imagenPrompt'])
+                                    if not content: # Fallback if structure is unique
+                                        content = json.dumps(data['imagenPrompt'], indent=2)
+                            
+                            if content:
+                                # Sanitize if content is not a simple string
+                                if not isinstance(content, str):
+                                    content = json.dumps(content, indent=2)
+                                
+                                # Create Markdown file manually
+                                out_path = OUTPUT_DIR / f"{json_file.stem}.md"
+                                title = data.get('title', json_file.stem) if isinstance(data, dict) else json_file.stem
+                                
+                                with open(out_path, 'w', encoding='utf-8') as f:
+                                    f.write(f"# {title}\n\n**Type:** System Prompt / Template\n\n## Content\n\n{content}")
+                                
+                                recovered = True
+                                if hasattr(console, 'print'):
+                                    console.print(f"  [green]✓ Recovered:[/green] Extracted system prompt manually.")
+
+                        except Exception:
+                            pass # Fall through to error logging if recovery fails
+
+                        if not recovered:
+                            # Capture tool output to diagnose why it skipped the file
+                            log = result.stdout.strip() or result.stderr.strip() or "No output"
+                            # Debug: Show keys to help identify the correct field
+                            keys_found = list(data.keys()) if isinstance(data, dict) else "Not a dict"
+                            issues.append(f"{json_file.name} (No new file)\n      [dim]Tool said: {log}[/dim]\n      [red]Keys found: {keys_found}[/red]")
 
                 except subprocess.CalledProcessError as e:
                     issues.append(f"{json_file.name} (Error: {e.stderr.strip()})")
@@ -110,7 +171,7 @@ def run_conversion():
         console.print("\n[bold green]Processing Complete![/bold green]")
         
         if issues:
-            console.print(f"[yellow]Warning:[/yellow] {len(issues)} files did not result in new output (likely overwrites):")
+            console.print(f"[yellow]Warning:[/yellow] {len(issues)} files did not result in new output:")
             for issue in issues:
                 console.print(f"  - {issue}")
         else:
