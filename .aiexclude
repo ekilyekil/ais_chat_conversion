@@ -1,0 +1,10 @@
+# .aiexclude - Gemini-specific instructions
+
+# UN-IGNORE: Force Gemini to see these folders even if .gitignore hides them from GitHub
+!input/
+!outputs/
+
+# IGNORE: Keep Gemini out of heavy/temporary folders to save 'brain power'
+.venv/
+__pycache__/
+.git/
