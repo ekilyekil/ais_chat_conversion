@@ -1,0 +1,1 @@
+I am a beginner learning Python on Windows. Please prioritise using uv for package management and pathlib for file paths. When you suggest code, explain the logic simply so I can learn.

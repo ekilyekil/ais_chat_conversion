@@ -1,0 +1,36 @@
+# --- Python Environment ---
+# We save the instructions (pyproject.toml), not the actual tools
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Package Management (uv) ---
+# Ignore the lock file if you want to be "light", 
+# but keep it if you want "reproducibility" (optional)
+# uv.lock
+
+# --- VS Code ---
+# Ignore your personal editor settings and workspace state
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# --- Windows System Files ---
+# Keeps the "junk" out of your clean repository
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Project Specifics ---
+# You generally don't want to upload your raw JSON data 
+# or the converted outputs to a public repository.
+input/
+outputs/
+
+# --- Sensitive Info ---
+# In case you ever use API keys or secrets
+.env

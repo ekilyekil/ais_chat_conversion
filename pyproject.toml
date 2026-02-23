@@ -1,0 +1,10 @@
+[project]
+name = "ais-chat-conversion"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "aistudio-takeout>=0.1.0",
+    "rich>=14.3.3",
+]
