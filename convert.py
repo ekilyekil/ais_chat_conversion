@@ -1,10 +1,3 @@
-# /// script
-# dependencies = [
-#   "aistudio-takeout",
-#   "rich",
-# ]
-# ///
-
 import subprocess
 import sys
 import os
