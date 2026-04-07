@@ -1,0 +1,55 @@
+{
+  "project_root": ".",
+  "files": [
+    {
+      "path": ".aiexclude",
+      "size_bytes": 287,
+      "preview": "# .aiexclude - Primary filter for Gemini\n# (Gemini will ignore everything listed here)\n\n# 1. Heavy Environment (Prevents \"swamping\" the context)\n.venv/\n__pycache__/\n*.pyc\n\n# 2. Infrastructure & Metada"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 857,
+      "preview": "# --- Python Environment ---\n# We save the instructions (pyproject.toml), not the actual tools\n.venv/\n__pycache__/\n*.py[cod]\n*$py.class\n\n# --- Package Management (uv) ---\n# Ignore the lock file if you"
+    },
+    {
+      "path": ".python-version",
+      "size_bytes": 5,
+      "preview": "3.14\n"
+    },
+    {
+      "path": "convert.py",
+      "size_bytes": 8595,
+      "preview": "import subprocess\nimport sys\nimport os\nimport shutil\nimport json\nfrom pathlib import Path\n\n# Try to import Rich for the UI; if it's not found, we use basic prints\ntry:\n    from rich.console import Con"
+    },
+    {
+      "path": "indexer.py",
+      "size_bytes": 4092,
+      "preview": "import os\nimport json\nimport fnmatch\nfrom typing import List, Dict, Any\n\ndef load_gitignore(root_path: str) -> List[str]:\n    \"\"\"\n    Attempts to load .gitignore patterns from the root path.\n    Retur"
+    },
+    {
+      "path": "INSTRUCTIONS.md",
+      "size_bytes": 185,
+      "preview": "I am a beginner learning Python on Windows. Please prioritise using uv for package management and pathlib for file paths. When you suggest code, explain the logic simply so I can learn."
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1089,
+      "preview": "MIT License\n\nCopyright (c) 2026 ekilyekil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 217,
+      "preview": "[project]\nname = \"ais-chat-conversion\"\nversion = \"0.1.0\"\ndescription = \"Add your description here\"\nreadme = \"README.md\"\nrequires-python = \">=3.14\"\ndependencies = [\n    \"aistudio-takeout>=0.1.0\",\n    \""
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 766,
+      "preview": "# AI Studio Chat Conversion\n\nA high-performance Python utility designed to bulk-convert Google AI Studio chat exports from JSON to readable Markdown format.\n\n## Overview\nThis project automates the pro"
+    },
+    {
+      "path": "uv.lock",
+      "size_bytes": 3977,
+      "preview": "version = 1\nrevision = 3\nrequires-python = \">=3.14\"\n\n[[package]]\nname = \"ais-chat-conversion\"\nversion = \"0.1.0\"\nsource = { virtual = \".\" }\ndependencies = [\n    { name = \"aistudio-takeout\" },\n    { nam"
+    }
+  ]
+}
