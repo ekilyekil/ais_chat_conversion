@@ -33,7 +33,7 @@ BASE_DIR = Path(__file__).parent
 
 # 2. Define subdirectories
 INPUT_DIR = BASE_DIR / "input"
-OUTPUT_DIR = BASE_DIR / "outputs"
+OUTPUT_DIR = BASE_DIR / "output"
 
 # 3. Ensure environment is ready
 INPUT_DIR.mkdir(parents=True, exist_ok=True)
