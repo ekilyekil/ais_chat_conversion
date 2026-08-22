@@ -29,7 +29,7 @@ $RECYCLE.BIN/
 # You generally don't want to upload your raw JSON data 
 # or the converted outputs to a public repository.
 input/
-outputs/
+output/
 
 # --- Sensitive Info ---
 # In case you ever use API keys or secrets
